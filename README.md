@@ -1,12 +1,15 @@
-# SmartCart Customer Segmentation using Machine Learning
+# SmartCart Customer Segmentation using Clustering Techniques
 
 ## Overview
-This project focuses on customer segmentation for SmartCart using machine learning techniques. 
-The objective is to group customers based on their purchasing behavior so that businesses 
-can better understand their customers and create targeted marketing strategies.
+This project focuses on segmenting customers of SmartCart based on their purchasing behavior using machine learning techniques.
+
+Clustering is an unsupervised machine learning technique used to group customers with similar behavior. In this project, clustering algorithms are applied to analyze customer demographics, purchasing patterns, and engagement data.
+
+The goal is to identify distinct customer groups so businesses can improve targeted marketing strategies ,increase sales and retention.
 
 ## Dataset
 The dataset is included in the repository under the `data` folder.
+The dataset contains 2240 customer records and 22 attributes describing customer demographics, purchasing behavior, and website activity.
 
 ## Technologies Used
 
@@ -23,8 +26,17 @@ The dataset is included in the repository under the `data` folder.
 The following machine learning techniques were used:
 
 - K-Means Clustering
+     Used to partition customers into K distinct clusters
+     Helps identify groups with similar purchasing behavior
+  
 - PCA (Principal Component Analysis) for visualization
+      Reduces dimensionality of the dataset
+      Helps visualize clusters in 2D/3D space
+  
 - Data preprocessing and feature scaling
+      Handling missing values
+      Feature selection
+      Feature scaling using StandardScaler
 
 ## Project Workflow
 
