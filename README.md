@@ -55,4 +55,7 @@ The model successfully grouped customers into different clusters based on their 
 - Create personalized marketing strategies
 - Improve customer engagement
 
+## LICENSE
+This project is licensed under the [MIT License].
+
 
