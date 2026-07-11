@@ -56,6 +56,7 @@ The model successfully grouped customers into different clusters based on their 
 - Improve customer engagement
 
 ## LICENSE
-This project is licensed under the [MIT License].
+
+This project is licensed under the [MIT License](LICENSE).
 
 
