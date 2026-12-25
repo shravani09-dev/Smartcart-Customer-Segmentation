@@ -173,24 +173,13 @@ docker compose up --build -d
 
 ### 6. Initialize the database
 
-After starting Docker Compose, initialize the database tables.
+After starting Docker Compose, initialize the database tables and migrate the original customer records.
 
-Run these commands from the project root using your local Python environment:
-
-```bash
-python create_tables.py
-```
-
-To load the original customer dataset into PostgreSQL:
+Run these commands from the project root:
 
 ```bash
-python migrate_customers.py
-```
-
-These scripts create the database tables and migrate the initial customer records. They should only be run when setting up a fresh database.
-
-Uploaded datasets are stored automatically through the application.
-
+docker compose exec api python create_tables.py
+docker compose exec api python migrate_customers.py
 
 ## API Endpoints
 
