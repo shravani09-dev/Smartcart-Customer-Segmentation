@@ -139,16 +139,18 @@ cd Smartcart-Customer-Segmentation
 
 ### 2. Configure environment variables
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root using `.env.example` as a template.
+
+Configure your own database credentials:
 
 ```env
 POSTGRES_USER=smartcart
-POSTGRES_PASSWORD=change_this_password
+POSTGRES_PASSWORD=your_secure_password
 POSTGRES_DB=smartcart
-DATABASE_URL=postgresql://smartcart:change_this_password@localhost:5432/smartcart
+DATABASE_URL=postgresql://smartcart:your_secure_password@db:5432/smartcart
 ```
 
-Use a secure password for your own deployment.
+Use a strong password and never commit your actual `.env` file.
 
 ### 3. Create the Docker volume
 
@@ -170,16 +172,18 @@ docker compose up --build -d
 | FastAPI | http://localhost:8000 |
 | API Documentation | http://localhost:8000/docs |
 
-
 ### 6. Initialize the database
 
 After starting Docker Compose, initialize the database tables and migrate the original customer records.
 
-Run these commands from the project root:
-
 ```bash
 docker compose exec api python create_tables.py
 docker compose exec api python migrate_customers.py
+```
+
+These commands are intended for initial database setup. The migration script skips existing customer records.
+
+Uploaded datasets are stored automatically through the application.
 
 ## API Endpoints
 
@@ -215,6 +219,6 @@ Customer recommendations are heuristic suggestions based on observed segment cha
 
 GitHub: [shravan09-dev](https://github.com/shravani09-dev)
 
----
+
 
 *SmartCart demonstrates an end-to-end machine learning workflow, from data processing and unsupervised learning to API development, database integration, and containerized deployment.*
