@@ -35,16 +35,16 @@ The project uses K-Means clustering to segment customers based on demographic an
 
 ### Model Configuration
 
-- Algorithm: K-Means
-- Number of clusters: 4
-- Random state: 42
-- Initializations: 50
-- Model selection: Business interpretability and clustering evaluation
+- **Algorithm:** K-Means
+- **Number of clusters:** 4
+- **Random state:** 42
+- **Initializations:** 50
+- **Model selection:** Business interpretability and clustering evaluation
 
 ### Model Evaluation
 
-- Silhouette Score: Approximately 0.169
-- Stability: Approximately 0.983 Adjusted Rand Index across repeated initializations on the same dataset.
+- **Silhouette Score:** Approximately 0.169
+- **Stability:** Approximately 0.983 Adjusted Rand Index across repeated initializations on the same dataset.
 
 The stability evaluation measures consistency across repeated initializations on the same dataset; it does not establish stability under changes in the input data.
 
@@ -78,6 +78,7 @@ SmartCart/
 │
 ├── api/
 │   ├── Dockerfile
+│   ├── __init__.py
 │   ├── main.py
 │   └── data_loader.py
 │
@@ -92,12 +93,14 @@ SmartCart/
 │       └── 4_Data_Management.py
 │
 ├── ml/
+│   ├── evaluation.py
 │   ├── preprocessing.py
 │   ├── train.py
 │   ├── predict.py
 │   └── recommendations.py
 │
 ├── database/
+│   ├── __init__.py
 │   ├── connection.py
 │   ├── models.py
 │   └── crud.py
@@ -109,18 +112,18 @@ SmartCart/
 │   ├── smartcart_customers.csv
 │   └── processed/
 │
-├── notebook/
-│   └── Smartcart_Customer_Segmentation.ipynb
-|
+├── scripts/
+│   └── test_database_connection.py
+│
+├── Smartcart_Customer_Segmentation.ipynb
 ├── create_tables.py
 ├── migrate_customers.py
-├──.env
-├──.gitignore
-├──.dockerignore
+├── .env.example
+├── .gitignore
+├── .dockerignore
 ├── requirements.txt
 ├── docker-compose.yml
 └── README.md
-
 ```
 
 ## Running the Application with Docker
@@ -164,15 +167,7 @@ docker volume create smartcart_data
 docker compose up --build -d
 ```
 
-### 5. Access the application
-
-| Service | URL |
-|---|---|
-| Streamlit Dashboard | http://localhost:8501 |
-| FastAPI | http://localhost:8000 |
-| API Documentation | http://localhost:8000/docs |
-
-### 6. Initialize the database
+### 5. Initialize the database
 
 After starting Docker Compose, initialize the database tables and migrate the original customer records.
 
@@ -184,6 +179,14 @@ docker compose exec api python migrate_customers.py
 These commands are intended for initial database setup. The migration script skips existing customer records.
 
 Uploaded datasets are stored automatically through the application.
+
+### 6. Access the application
+
+| Service | URL |
+|---|---|
+| Streamlit Dashboard | http://localhost:8501 |
+| FastAPI | http://localhost:8000 |
+| API Documentation | http://localhost:8000/docs |
 
 ## API Endpoints
 
@@ -219,6 +222,6 @@ Customer recommendations are heuristic suggestions based on observed segment cha
 
 GitHub: [shravan09-dev](https://github.com/shravani09-dev)
 
-
+---
 
 *SmartCart demonstrates an end-to-end machine learning workflow, from data processing and unsupervised learning to API development, database integration, and containerized deployment.*
